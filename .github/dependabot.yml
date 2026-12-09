@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # Moves the upstream/ pin to OpenSSFTemplate's latest main, as a pull request
+  # whose CI scaffolds every profile through this layer before it can merge.
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "upstream"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
