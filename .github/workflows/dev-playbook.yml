@@ -1,0 +1,44 @@
+name: dev-playbook release check
+
+# Opens an issue when dev-playbook has a release newer than the one the overlay
+# pins. The bump itself is done by hand (scripts/bump-playbook.sh), so it goes
+# through a pull request and its review: it changes how agents behave in every
+# new repository.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Compare the pinned release with the latest
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open an issue if a newer release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pinned="$(jq -r '.extraKnownMarketplaces["dev-playbook"].source.ref' overlay/.claude/settings.json)"
+          latest="$(gh release view -R onyks-os/dev-playbook --json tagName -q .tagName)"
+          if ! [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Unexpected latest tag: $latest"; exit 1
+          fi
+          if [ "$pinned" = "$latest" ]; then echo "Pinned to the latest release, $latest."; exit 0; fi
+          title="Bump dev-playbook to $latest"
+          if [ -n "$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[].number')" ]; then
+            echo "An open issue already asks for $latest."; exit 0
+          fi
+          gh issue create --title "$title" --body "dev-playbook $latest is out; the overlay pins $pinned.
+
+          Release notes: https://github.com/onyks-os/dev-playbook/releases/tag/$latest
+
+          In a session: \`scripts/bump-playbook.sh $latest\`, \`make test\`, then a pull request."

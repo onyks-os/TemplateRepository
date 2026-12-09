@@ -1,6 +1,16 @@
 {
+  "extraKnownMarketplaces": {
+    "dev-playbook": {
+      "source": {
+        "source": "github",
+        "repo": "onyks-os/dev-playbook",
+        "ref": "v0.1.0"
+      }
+    }
+  },
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
+    "superpowers@claude-plugins-official": true,
+    "dev-playbook@dev-playbook": true
   },
   "permissions": {
     "allow": [
