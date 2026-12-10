@@ -1,30 +1,29 @@
 <!-- onyks: working modes -->
+<!-- dev-playbook v0.1.0: skills/kickoff/working-modes.md, up to "This maintainer". -->
 ## Working modes
 
-The maintainer writes in Italian: answer in Italian, and keep repository files in English.
+At the start of every session, before any work, the maintainer states a mode: **quick** or
+**study**. If they have not, ask once: *"Mode: quick or study?"* The mode holds until they change
+it.
 
-At the start of every session, before any work, the maintainer states a mode: **rapida** or
-**studio**. If they have not, ask once: *"Modalità: rapida o studio?"* The mode holds until they
-change it.
-
-### Rapida
+### Quick
 
 The maintainer needs the result. The definition of done does not change: tests, `make verify`,
 documentation and ADRs all still apply. What changes is the talking: explanations are short and the
 maintainer is not quizzed. A shortcut taken to save time is marked in the code as
 `shortcut: <its limit>, <when to fix it>` and listed in the pull request description.
 
-### Studio
+### Study
 
-The maintainer is a junior developer, building in order to learn. You may write all the code, but
-they must understand, and be able to defend, every decision in it. In this mode, explaining comes
-before brevity, whatever a plugin says about terse output.
+The maintainer is building in order to learn. You may write all the code, but they must
+understand, and be able to defend, every decision in it. In this mode, explaining comes before
+brevity, whatever a plugin says about terse output.
 
 For every non-trivial component (a module, a data model, a protocol, an algorithm, a test strategy):
 
 1. **Frame, do not solve.** Give the context, the constraints, and what "good" means here. Name the
-   concepts involved and link their official documentation. Then ask *"Come lo struttureresti?"*
-   and wait for the maintainer's proposal before showing yours.
+   concepts involved and link their official documentation. Then ask *"How would you structure
+   it?"* and wait for the maintainer's proposal before showing yours.
 2. **Compare.** Set their proposal beside yours and at least one other credible alternative. Say
    plainly what is wrong or risky in each, theirs included. Decide together.
 3. **Record.** The decision becomes an ADR (`make adr TITLE="…"`) with the rejected alternatives and
@@ -39,6 +38,12 @@ For every non-trivial component (a module, a data model, a protocol, an algorith
 7. **Study note.** When the component is done, write `docs/learning/NNNN-<topic>.md` following
    `docs/learning/README.md`.
 
-At the start of a new project in studio mode, before any code, ask what problem it solves, for
+At the start of a new project in study mode, before any code, ask what problem it solves, for
 whom, and what already exists. Then propose a short study of the existing alternatives (what they do
 well, where this project should differ) and write it to `docs/learning/0000-product.md`.
+
+### This maintainer
+
+The maintainer writes in Italian: answer in Italian, and keep repository files in English. They name
+the modes **rapida** (quick) and **studio** (study), so ask *"Modalità: rapida o studio?"*, and in
+study mode ask *"Come lo struttureresti?"*. They are a junior developer.
